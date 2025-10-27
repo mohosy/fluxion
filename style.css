@@ -1,0 +1,112 @@
+:root {
+  --bg1: #071426;
+  --bg2: #16385a;
+  --panel: rgba(8, 23, 42, 0.86);
+  --line: #345f8a;
+  --text: #e3f3ff;
+  --muted: #9cb8d6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  font-family: "Manrope", "Avenir Next", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 14% 10%, #245f95 0, transparent 35%),
+    radial-gradient(circle at 84% 92%, #29455f 0, transparent 30%),
+    linear-gradient(156deg, var(--bg1), var(--bg2));
+}
+
+.app {
+  width: min(980px, 96vw);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  padding: 16px;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.35);
+}
+
+h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.4vw, 2rem); }
+p { margin: 0 0 12px; color: var(--muted); }
+
+.ui {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+input, textarea, button, select {
+  border: 1px solid #3b719f;
+  background: #0c1f37;
+  color: var(--text);
+  border-radius: 9px;
+  padding: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+button {
+  cursor: pointer;
+  background: linear-gradient(180deg, #1f507d, #163a5e);
+  font-weight: 700;
+}
+
+.out-wrap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #091a31;
+  padding: 8px;
+}
+
+.out {
+  margin: 0;
+  min-height: 95px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #cfe8ff;
+}
+
+.ring {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 12px solid #274f73;
+  position: relative;
+  margin: 8px auto;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #76d9ff;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.meter {
+  height: 12px;
+  border-radius: 999px;
+  background: #1d3958;
+  overflow: hidden;
+  width: 100%;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  background: #7af6a7;
+  transition: width .12s linear;
+}
